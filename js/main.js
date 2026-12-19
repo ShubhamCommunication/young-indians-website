@@ -1,20 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
   const cfg = window.SITE_CONFIG || {};
 
-  const resolvedDomain =
-    cfg.domain && cfg.domain !== "[ADD WEBSITE DOMAIN]"
-      ? cfg.domain
-      : (window.location.protocol.startsWith("http") && window.location.hostname
-          ? window.location.hostname
-          : "[ADD WEBSITE DOMAIN]");
-
   document.querySelectorAll('[data-bind="email"]').forEach(el => {
     el.textContent = cfg.email;
     if (el.tagName === "A") el.href = `mailto:${cfg.email}`;
-  });
-
-  document.querySelectorAll('[data-bind="domain"]').forEach(el => {
-    el.textContent = resolvedDomain;
   });
 
   document.querySelectorAll('[data-bind="phone-text"]').forEach(el => {
@@ -22,12 +11,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.querySelectorAll('[data-bind="phone-link"]').forEach(el => {
-    if (!cfg.phone || cfg.phone === "[ADD BUSINESS PHONE NUMBER]") {
-      el.textContent = cfg.phone || "[ADD BUSINESS PHONE NUMBER]";
-    } else {
-      const cleanTel = cfg.phone.replace(/[^+\d]/g, "");
-      el.innerHTML = `<a href="tel:${cleanTel}">${cfg.phone}</a>`;
-    }
+    const cleanTel = (cfg.phone || "6290-863965").replace(/[^+\d]/g, "");
+    el.innerHTML = `<a href="tel:+91${cleanTel}">${cfg.phone}</a>`;
   });
 
   const yearEl = document.getElementById("yearNow");
