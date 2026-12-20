@@ -4,6 +4,6 @@ window.SITE_CONFIG = {
   tradeName: "RDX",
   gstin: "19ALDPD0815E1ZO",
   address: "2, 2, JAGBANDHU MODAK ROAD, HATHKOLA, KOLKATA, WEST BENGAL – 700005, INDIA.",
-  email: "info@yikolkata.com",
+  email: "info@youngindians.online",
   phone: "6290-863965"
 };
