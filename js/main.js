@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const cfg = window.SITE_CONFIG || {};
   const email = cfg.email || "info@youngindians.online";
-  const phone = cfg.phone || "6290-863965";
+  const phone = cfg.phone || "+91 6290863965";
 
   document.querySelectorAll('[data-bind="email"]').forEach(el => {
     el.textContent = email;
@@ -14,7 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll('[data-bind="phone-link"]').forEach(el => {
     const cleanTel = phone.replace(/[^+\d]/g, "");
-    el.innerHTML = `<a href="tel:+91${cleanTel}">${phone}</a>`;
+    const hrefTel = cleanTel.startsWith("+") ? cleanTel : `+91${cleanTel}`;
+    el.innerHTML = `<a href="tel:${hrefTel}">${phone}</a>`;
   });
 
   const yearEl = document.getElementById("yearNow");
