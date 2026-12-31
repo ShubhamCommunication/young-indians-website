@@ -5,5 +5,5 @@ window.SITE_CONFIG = {
   gstin: "19ALDPD0815E1ZO",
   address: "2, 2, JAGBANDHU MODAK ROAD, HATHKOLA, KOLKATA, WEST BENGAL – 700005, INDIA.",
   email: "info@youngindians.online",
-  phone: "6290-863965"
+  phone: "+91 6290863965"
 };
